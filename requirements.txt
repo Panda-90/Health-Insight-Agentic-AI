@@ -1,0 +1,9 @@
+langgraph
+langchain
+langchain-google-genai
+google-generativeai
+pandas
+python-dotenv
+matplotlib
+fastapi
+uvicorn
