@@ -28,7 +28,8 @@ class CriticAgent:
 
         try:
 
-            response = generate(prompt)
+            result = generate(prompt)
+            response = result["response"]
 
             if not response:
                 raise ValueError("LLM returned an empty response.")
