@@ -112,9 +112,9 @@ Do not include markdown.
 
 Do not include explanations.
 
-{
+{{
     "score": 8,
     "verdict": "PASS",
     "feedback": "Recommendations are practical. However, Insight 3 lacks sufficient interpretation and Recommendation 2 should be more specific."
-}
+}}
 """

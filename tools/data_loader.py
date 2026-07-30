@@ -16,5 +16,7 @@ def load_csv(path: str) -> list:
         reader = csv.DictReader(f)
         for row in reader:
             records.append(dict(row))
+            if len(records) >= 500:
+                break
 
     return records
