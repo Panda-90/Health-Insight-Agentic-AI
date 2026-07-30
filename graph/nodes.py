@@ -11,7 +11,7 @@ from agents.recommendation_agent import RecommendationAgent
 from agents.critic_agent import CriticAgent
 
 MAX_ITERATIONS = 3
-PASS_THRESHOLD = 7
+PASS_THRESHOLD = 8
 
 
 def data_node(state: AgentState) -> AgentState:
@@ -48,7 +48,7 @@ def critic_node(state: AgentState) -> AgentState:
     agent = CriticAgent(state["insights"], state["recommendations"])
     result = agent.run()
 
-    state["critic_score"] = result.get("score", 0)
+    state["critic_score"] = result.get("overall_score", 0)
     state["critic_verdict"] = result.get("verdict", "FAIL")
     state["critic_feedback"] = result.get("feedback", "")
     state["iteration"] = state.get("iteration", 0) + 1

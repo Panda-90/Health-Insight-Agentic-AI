@@ -43,8 +43,11 @@ class CriticAgent:
             result = json.loads(cleaned)
 
             required = [
-                "score",
+                "overall_score",
+                "category_scores",
                 "verdict",
+                "strengths",
+                "weaknesses",
                 "feedback"
             ]
 
