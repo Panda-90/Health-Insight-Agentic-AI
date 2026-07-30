@@ -14,10 +14,27 @@ if sys.stdout.encoding != 'utf-8':
 def main():
     app = build_graph()
 
+    # Existing graph execution
     result = app.invoke({
         "dataset_path": "data/ai_student_impact_dataset (1).csv",
         "iteration": 0,
     })
+    
+    print("\n" + "="*50)
+    print("Graph Execution Complete")
+    print(f"Final Score: {result.get('critic_score')}/10")
+    print(f"Verdict: {result.get('critic_verdict')}")
+    print("="*50 + "\n")
+
+    # Generate Reports
+    from utils.report_generator import ReportGenerator
+    import time
+    
+    timestamp = int(time.time())
+    generator = ReportGenerator(result)
+    generator.generate_all(f"reports/report_{timestamp}")
+    
+    print(f"\n✅ All reports generated successfully in the 'reports' folder.")
 
     print("\n" + "=" * 50)
     print("--- Analysis Result ---")
